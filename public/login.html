@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食品安全检测报告存证系统 - 登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-blockchain {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 45px;
+            line-height: 1.6;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e8ecf1, transparent);
+            margin: 40px 0;
+        }
+
+        /* 角色选择区域 */
+        .role-section {
+            margin-bottom: 35px;
+        }
+
+        .role-title {
+            text-align: left;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .role-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .role-card:hover {
+            border-color: #667eea;
+            background: #f0f3ff;
+            transform: translateY(-2px);
+        }
+
+        .role-card.selected {
+            border-color: #667eea;
+            background: #eef2ff;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .role-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .role-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .role-desc {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .role-account {
+            font-size: 12px;
+            color: #95a5a6;
+            font-weight: bold;
+            margin-top: 8px;
+            padding: 3px 10px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .role-card.selected .role-account {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        /* 地址输入区域 */
+        .address-section {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .address-section.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .address-title {
+            text-align: left;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .address-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            background: white;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .address-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .address-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .address-hint {
+            text-align: left;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #fffbeb;
+            border-radius: 6px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* MetaMask 按钮 */
+        .btn-metamask {
+            background: linear-gradient(135deg, #f6851b 0%, #e2761b 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(246, 133, 27, 0.4);
+            display: none;
+        }
+
+        .btn-metamask.show {
+            display: flex;
+        }
+
+        .btn-metamask:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(246, 133, 27, 0.5);
+        }
+
+        .btn-metamask:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-metamask:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-metamask .fox-icon {
+            font-size: 26px;
+        }
+
+        /* 错误/提示消息 */
+        .message-box {
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: left;
+            display: none;
+        }
+
+        .message-box.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        .message-box.success {
+            background: #dcfce7;
+            border-left: 4px solid #22c55e;
+            color: #166534;
+        }
+
+        .message-box.error {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .message-box.warning {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .install-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #f6851b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .install-link:hover {
+            text-decoration: underline;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .tips-box {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f0f3ff;
+            border-radius: 12px;
+            border: 1px solid #e0e7ff;
+            text-align: left;
+        }
+
+        .tips-title {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-list {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 2;
+            list-style: none;
+        }
+
+        .tips-list li {
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        @media (max-width: 500px) {
+            .login-container { padding: 40px 30px; }
+            h1 { font-size: 24px; }
+            .role-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="icon-blockchain">⛓️</div>
+        
+        <h1>食品安全检测报告存证系统</h1>
+        <p class="subtitle">基于以太坊的去中心化防篡改存证平台</p>
+        
+        <div class="divider"></div>
+        
+        <!-- 角色选择区域 -->
+        <div class="role-section">
+            <div class="role-title">
+                <span>👤</span> 选择登录角色
+            </div>
+            <div class="role-grid">
+                <div class="role-card" id="roleAdmin" data-role="admin" data-address="0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1">
+                    <div class="role-icon">🏛️</div>
+                    <div class="role-name">监管部门</div>
+                    <div class="role-desc">全局追溯管理</div>
+                    <div class="role-account">账户 1</div>
+                </div>
+                <div class="role-card" id="roleInspector" data-role="inspector" data-address="0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0">
+                    <div class="role-icon">🔬</div>
+                    <div class="role-name">检测机构</div>
+                    <div class="role-desc">上传检测报告</div>
+                    <div class="role-account">账户 2</div>
+                </div>
+                <div class="role-card" id="roleConsumer" data-role="consumer" data-address="0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b">
+                    <div class="role-icon">👥</div>
+                    <div class="role-name">消费者/企业</div>
+                    <div class="role-desc">查询验真报告</div>
+                    <div class="role-account">账户 3</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 地址输入区域 -->
+        <div class="address-section" id="addressSection">
+            <div class="address-title">
+                <span>📍</span> 输入账户地址
+            </div>
+            <input 
+                type="text" 
+                id="addressInput" 
+                class="address-input" 
+                placeholder="请输入账户地址（以0x开头）"
+            >
+            <div class="address-hint" id="addressHint">
+                💡 提示：请输入对应账户的地址进行身份验证
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary" id="cancelBtn">取消</button>
+                <button class="btn btn-primary" id="verifyBtn">验证地址</button>
+            </div>
+        </div>
+        
+        <!-- MetaMask 连接按钮 -->
+        <button class="btn-metamask" id="connectBtn">
+            <span class="fox-icon">🦊</span>
+            <span id="btnText">连接 MetaMask 登录</span>
+        </button>
+        
+        <!-- 消息提示 -->
+        <div class="message-box" id="messageBox"></div>
+        
+        <!-- 使用提示 -->
+        <div class="tips-box">
+            <div class="tips-title"><span>📋</span> 使用提示</div>
+            <ul class="tips-list">
+                <li>请确保已安装 MetaMask 浏览器插件</li>
+                <li>选择角色后输入对应账户的地址进行验证</li>
+                <li>验证通过后连接 MetaMask 对应账户即可登录</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const ROLES = {
+            admin: {
+                name: '监管部门',
+                icon: '🏛️',
+                address: '0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1',
+                accountNum: 1
+            },
+            inspector: {
+                name: '检测机构',
+                icon: '🔬',
+                address: '0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0',
+                accountNum: 2
+            },
+            consumer: {
+                name: '消费者/企业',
+                icon: '👥',
+                address: '0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b',
+                accountNum: 3
+            }
+        };
+
+        let selectedRole = null;
+        let verifiedAddress = null;
+
+        const roleCards = document.querySelectorAll('.role-card');
+        const addressSection = document.getElementById('addressSection');
+        const addressInput = document.getElementById('addressInput');
+        const addressHint = document.getElementById('addressHint');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const connectBtn = document.getElementById('connectBtn');
+        const btnText = document.getElementById('btnText');
+        const messageBox = document.getElementById('messageBox');
+
+        /**
+         * 格式化地址显示
+         */
+        function formatAddress(address) {
+            if (!address) return '';
+            return `${address.substring(0, 6)}...${address.substring(address.length - 4)}`;
+        }
+
+        /**
+         * 验证地址格式
+         */
+        function isValidAddress(address) {
+            return /^0x[0-9a-fA-F]{40}$/.test(address);
+        }
+
+        /**
+         * 显示消息
+         */
+        function showMessage(type, message) {
+            messageBox.className = `message-box ${type} show`;
+            messageBox.innerHTML = message;
+        }
+
+        /**
+         * 隐藏消息
+         */
+        function hideMessage() {
+            messageBox.classList.remove('show');
+        }
+
+        /**
+         * 选择角色
+         */
+        function selectRole(roleCard) {
+            roleCards.forEach(card => card.classList.remove('selected'));
+            roleCard.classList.add('selected');
+            
+            const roleKey = roleCard.dataset.role;
+            selectedRole = ROLES[roleKey];
+            
+            hideMessage();
+            addressInput.value = '';
+            verifiedAddress = null;
+            
+            addressSection.classList.add('show');
+            connectBtn.classList.remove('show');
+            
+            addressHint.innerHTML = `💡 提示：请输入 <strong>${selectedRole.name}</strong>（账户${selectedRole.accountNum}）的地址进行身份验证`;
+        }
+
+        /**
+         * 取消选择
+         */
+        function cancelSelection() {
+            roleCards.forEach(card => card.classList.remove('selected'));
+            addressSection.classList.remove('show');
+            connectBtn.classList.remove('show');
+            addressInput.value = '';
+            selectedRole = null;
+            verifiedAddress = null;
+            hideMessage();
+        }
+
+        /**
+         * 验证地址
+         */
+        function verifyAddress() {
+            const address = addressInput.value.trim();
+            
+            if (!address) {
+                showMessage('error', '❌ 请输入账户地址');
+                return;
+            }
+            
+            if (!isValidAddress(address)) {
+                showMessage('error', '❌ 地址格式无效，请输入以0x开头的42位十六进制地址');
+                return;
+            }
+            
+            if (address.toLowerCase() !== selectedRole.address.toLowerCase()) {
+                showMessage('error', `❌ 地址不匹配！${selectedRole.name}应使用地址: ${formatAddress(selectedRole.address)}`);
+                return;
+            }
+            
+            verifiedAddress = address;
+            showMessage('success', `✅ 地址验证成功！已确认您是 ${selectedRole.name}`);
+            
+            addressSection.classList.remove('show');
+            connectBtn.classList.add('show');
+            btnText.innerHTML = `连接 ${selectedRole.name} 账户`;
+        }
+
+        /**
+         * 检查 MetaMask
+         */
+        function checkMetaMaskInstalled() {
+            return typeof window.ethereum !== 'undefined';
+        }
+
+        /**
+         * 连接 MetaMask
+         */
+        async function connectMetaMask() {
+            try {
+                hideMessage();
+                
+                if (!checkMetaMaskInstalled()) {
+                    showMessage('error', '未检测到 MetaMask 钱包，请先安装插件。<br><a href="https://metamask.io/download/" target="_blank" class="install-link">→ 立即安装 MetaMask</a>');
+                    return;
+                }
+
+                btnText.innerHTML = '<span class="loading-spinner"></span> 正在连接...';
+                connectBtn.disabled = true;
+
+                const accounts = await window.ethereum.request({
+                    method: 'eth_requestAccounts'
+                });
+
+                const walletAddress = accounts[0];
+
+                if (walletAddress.toLowerCase() !== verifiedAddress.toLowerCase()) {
+                    showMessage('warning', `⚠️ 钱包地址不匹配！请在 MetaMask 中切换到 ${selectedRole.name}（账户${selectedRole.accountNum}）`);
+                    btnText.innerHTML = `连接 ${selectedRole.name} 账户`;
+                    connectBtn.disabled = false;
+                    return;
+                }
+
+                localStorage.setItem('walletAddress', walletAddress);
+                localStorage.setItem('selectedRole', Object.keys(ROLES).find(k => ROLES[k].address.toLowerCase() === verifiedAddress.toLowerCase()));
+                localStorage.setItem('selectedRoleName', selectedRole.name);
+                localStorage.setItem('isLoggedIn', 'true');
+
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                localStorage.setItem('chainId', chainId);
+
+                btnText.innerHTML = `✅ 连接成功`;
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (error) {
+                console.error('连接失败:', error);
+                btnText.innerHTML = `连接 ${selectedRole.name} 账户`;
+                connectBtn.disabled = false;
+                
+                if (error.code === 4001) {
+                    showMessage('error', '您拒绝了钱包连接，请重新点击按钮。');
+                } else {
+                    showMessage('error', `连接失败: ${error.message || '未知错误'}`);
+                }
+            }
+        }
+
+        // 绑定事件
+        roleCards.forEach(card => card.addEventListener('click', () => selectRole(card)));
+        cancelBtn.addEventListener('click', cancelSelection);
+        verifyBtn.addEventListener('click', verifyAddress);
+        connectBtn.addEventListener('click', connectMetaMask);
+        
+        // 地址输入框支持回车键
+        addressInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') verifyAddress();
+        });
+    </script>
+</body>
+</html>
